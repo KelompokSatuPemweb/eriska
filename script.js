@@ -1,36 +1,30 @@
+/* ================= DATA ================= */
 function getData(key) {
-    let data;
-
     try {
-        data = JSON.parse(localStorage.getItem(key));
+        let data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
     } catch {
-        data = null;
+        return [];
     }
-
-    if (!Array.isArray(data)) {
-        data = [];
-    }
-
-    return data;
 }
 
 function saveData(key, value) {
-    if (!Array.isArray(value)) {
-        console.error("Data harus array");
-        return;
-    }
-
     localStorage.setItem(key, JSON.stringify(value));
 }
 
 let pemasukan = getData("pemasukan");
 let pengeluaran = getData("pengeluaran");
-/* FORMAT */
+
+/* ================= FORMAT ================= */
 function formatRupiah(angka){
     return "Rp " + angka.toLocaleString("id-ID");
 }
 
-/* LOGIN */
+function formatTanggal() {
+    return new Date().toLocaleDateString("id-ID");
+}
+
+/* ================= LOGIN ================= */
 function login() {
     const user = document.getElementById("username").value;
     const pass = document.getElementById("password").value;
@@ -46,27 +40,59 @@ function login() {
     document.getElementById("dashboardSection").style.display = "block";
 
     renderAll();
+
+    
+    showPage("pemasukan");
 }
 
-/* LOGOUT (DATA TIDAK HILANG) */
 function logout() {
     localStorage.removeItem("login");
+    document.cookie = "user=; max-age=0";
     location.reload();
 }
 
-/* NAVIGASI */
+/* ================= NAVIGASI (pushState) ================= */
 function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
-    document.getElementById(pageId).style.display = "block";
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(p){
+        p.style.display = "none";
+    });
+
+    const target = document.getElementById(pageId);
+
+    if(target){
+        target.style.display = "block";
+        history.pushState({page: pageId}, "", "#" + pageId);
+    } else {
+        console.error("Page tidak ditemukan:", pageId);
+    }
 }
 
-/* TANGGAL */
-function formatTanggal() {
-    return new Date().toLocaleDateString("id-ID");
+/* ================= DARK MODE + COOKIE ================= */
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+
+    let mode = document.body.classList.contains("dark") ? "dark" : "light";
+    document.cookie = "mode=" + mode + "; max-age=86400; path=/";
 }
 
-/* PEMASUKAN */
-document.addEventListener("DOMContentLoaded", function(){
+/* ================= ASYNC LOAD ================= */
+async function loadDataAsync(){
+    return new Promise(resolve=>{
+        setTimeout(()=> resolve(true),300);
+    });
+}
+
+/* ================= EVENT ================= */
+document.addEventListener("updateData", function(){
+    renderAll();
+});
+
+/* ================= INPUT ================= */
+document.addEventListener("DOMContentLoaded", async function(){
+
+    await loadDataAsync();
 
     document.getElementById("formPemasukan").addEventListener("submit", function(e){
         e.preventDefault();
@@ -82,8 +108,8 @@ document.addEventListener("DOMContentLoaded", function(){
         pemasukan.push({tanggal: formatTanggal(), ket, nominal});
         saveData("pemasukan", pemasukan);
 
+        document.dispatchEvent(new Event("updateData"));
         this.reset();
-        renderAll();
     });
 
     document.getElementById("formPengeluaran").addEventListener("submit", function(e){
@@ -100,16 +126,30 @@ document.addEventListener("DOMContentLoaded", function(){
         pengeluaran.push({tanggal: formatTanggal(), ket, nominal});
         saveData("pengeluaran", pengeluaran);
 
+        document.dispatchEvent(new Event("updateData"));
         this.reset();
-        renderAll();
     });
 
 });
 
-/* RENDER */
+/* ================= HAPUS DATA ================= */
+function hapusPemasukan(index){
+    pemasukan.splice(index,1);
+    saveData("pemasukan", pemasukan);
+    document.dispatchEvent(new Event("updateData"));
+}
+
+function hapusPengeluaran(index){
+    pengeluaran.splice(index,1);
+    saveData("pengeluaran", pengeluaran);
+    document.dispatchEvent(new Event("updateData"));
+}
+
+/* ================= RENDER ================= */
 function renderPemasukan() {
     const tabel = document.getElementById("tabelPemasukan");
-    tabel.innerHTML = "<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>";
+
+    tabel.innerHTML = "<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th><th>Aksi</th></tr>";
 
     pemasukan.forEach((item, i) => {
         tabel.innerHTML += `
@@ -118,13 +158,15 @@ function renderPemasukan() {
             <td>${item.tanggal}</td>
             <td>${item.ket}</td>
             <td>${formatRupiah(item.nominal)}</td>
+            <td><button onclick="hapusPemasukan(${i})">Hapus</button></td>
         </tr>`;
     });
 }
 
 function renderPengeluaran() {
     const tabel = document.getElementById("tabelPengeluaran");
-    tabel.innerHTML = "<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>";
+
+    tabel.innerHTML = "<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th><th>Aksi</th></tr>";
 
     pengeluaran.forEach((item, i) => {
         tabel.innerHTML += `
@@ -133,11 +175,12 @@ function renderPengeluaran() {
             <td>${item.tanggal}</td>
             <td>${item.ket}</td>
             <td>${formatRupiah(item.nominal)}</td>
+            <td><button onclick="hapusPengeluaran(${i})">Hapus</button></td>
         </tr>`;
     });
 }
 
-/* SALDO */
+/* ================= RINGKASAN ================= */
 function updateRingkasan() {
     const totalMasuk = pemasukan.reduce((a,b)=>a+b.nominal,0);
     const totalKeluar = pengeluaran.reduce((a,b)=>a+b.nominal,0);
@@ -148,32 +191,42 @@ function updateRingkasan() {
 
     document.querySelectorAll("#saldo").forEach(el => {
         el.innerText = formatRupiah(saldo);
+        el.style.color = saldo < 0 ? "red" : "green";
     });
 }
 
-/* RENDER ALL */
+/* ================= RENDER ALL ================= */
 function renderAll(){
     renderPemasukan();
     renderPengeluaran();
     updateRingkasan();
 }
 
-/* AUTO LOGIN */
+function exportCSV() {
+    let data = [...pemasukan.map(p => ({...p, tipe:"Pemasukan"})),
+                ...pengeluaran.map(p => ({...p, tipe:"Pengeluaran"}))];
+
+    let csv = "Tipe,Tanggal,Keterangan,Nominal\n";
+
+    data.forEach(d => {
+        csv += `${d.tipe},${d.tanggal},${d.ket},${d.nominal}\n`;
+    });
+
+    let blob = new Blob([csv], { type: "text/csv" });
+    let url = URL.createObjectURL(blob);
+
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "data_tabungan.csv";
+    a.click();
+}
+
+/* ================= AUTO LOGIN ================= */
 if(localStorage.getItem("login")){
     document.getElementById("loginSection").style.display = "none";
     document.getElementById("dashboardSection").style.display = "block";
     renderAll();
-}
-function toggleDarkMode() {
-    document.body.classList.toggle("dark");
 
-    // simpan ke localStorage biar keinget
-    if (document.body.classList.contains("dark")) {
-        localStorage.setItem("darkMode", "on");
-    } else {
-        localStorage.setItem("darkMode", "off");
-    }
-}
-if (localStorage.getItem("darkMode") === "on") {
-    document.body.classList.add("dark");
+  
+    showPage("pemasukan");
 }

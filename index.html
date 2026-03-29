@@ -146,6 +146,7 @@
 <button onclick="showPage('rekap')">Rekap</button>
 <button onclick="toggleDarkMode()"> Dark Mode</button>
 <button onclick="logout()">Logout</button>
+<button onclick="exportCSV()">Export Data</button>
 </div>
 
 
@@ -156,21 +157,24 @@
 
 <section id="pemasukan" class="page">
 <h2>Pemasukan</h2>
-
 <form id="formPemasukan">
-
 <label>Nominal Uang (Minimal Rp 5.000)</label>
 <input type="number" id="pemasukanNominal" placeholder="Contoh: 5000" min="5000" step="1000" required>
-
 <label>Keterangan</label>
 <input type="text" id="keteranganPemasukan" placeholder="Contoh: Tabungan harian" required>
-
 <button type="submit">Tambah</button>
-
 </form>
 
+
+
 <table id="tabelPemasukan">
-<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Nominal</th>
+<th>Aksi</th>
+</tr>
 </table>
 </section>
 
@@ -183,23 +187,22 @@
 <h2>Pengeluaran</h2>
 
 <form id="formPengeluaran">
-
 <label>Nominal Uang (Minimal Rp 5.000)</label>
 <input type="number" id="pengeluaranNominal" placeholder="Contoh: 5000" min="5000" step="1000" required>
-
 <label>Keterangan</label>
 <input type="text" id="keteranganPengeluaran" placeholder="Contoh: Ambil tabungan" required>
-
 <button type="submit">Tambah</button>
-
 </form>
-
 <table id="tabelPengeluaran">
-<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Nominal</th>
+<th>Aksi</th>
+</tr>
 </table>
 </section>
-
-
 
 
 
@@ -207,8 +210,6 @@
 <h2>Tabungan</h2>
 <p>Total Saldo: <span id="saldo">0</span></p>
 </section>
-
-
 
 
 
@@ -222,14 +223,8 @@
 
 
 
-
-
-
 <section>
 <h2>Informasi Tambahan</h2>
-
-
-
 
 
 
@@ -260,17 +255,11 @@
 <p>Mulai dari nominal kecil.</p>
 
 
-
-
 </section>
-
-
-
 
 
 <!-- PENUTUP + MOTIVASI + MANFAAT -->
 <section>
-
 
 
 <h2>Penutup</h2>
@@ -278,9 +267,7 @@
 <p>Gunakan aplikasi dengan baik dan benar.</p>
 
 
-
 <h3>Motivasi & Manfaat</h3>
-
 
 
 <p>Menabung melatih disiplin.</p>
@@ -295,13 +282,11 @@
 </section>
 
 
-
 </section>
 
+
 </div>
 </div>
-
-
 
 
 
