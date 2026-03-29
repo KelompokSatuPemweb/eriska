@@ -1,305 +1,315 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>SEBEL - Tabungan Siswa</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- =============================================== -->
-    <!-- FILE CSS -->
-    <!-- =============================================== -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabungan Siswa</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
+
+
+
+
+
 
 <body>
 
-<!-- =============================================== -->
-<!-- HEADER APLIKASI -->
-<!-- =============================================== -->
-<header class="header">
-    <h1>SEBEL</h1>
-    <p>Halaman Tabungan Siswa</p>
-</header>
 
 
 
-<!-- =============================================== -->
-<!-- MAIN CONTAINER -->
-<!-- =============================================== -->
-<main class="container">
-    
 
-<!-- =============================================== -->
-<!-- PENJELASAN UMUM -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Selamat Datang</h2>
-    <p>Halaman ini digunakan untuk mencatat tabungan siswa.</p>
-    <p>Siswa dapat melihat uang yang ditabung.</p>
-    <p>Guru dapat memantau riwayat tabungan siswa.</p>
-    <p>Semua data ditampilkan secara sederhana.</p>
-    <p>Halaman ini mudah digunakan.</p>
-</section>
 
-<!-- =============================================== -->
-<!-- TUJUAN HALAMAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Tujuan Halaman</h2>
-    <p>Mencatat uang masuk tabungan siswa.</p>
-    <p>Mencatat uang yang diambil dari tabungan.</p>
-    <p>Menampilkan saldo tabungan.</p>
-    <p>Memberikan informasi yang jelas.</p>
-    <p>Membantu guru dan siswa.</p>
-</section>
+<div id="app">
+<div id="container">
 
 
 
-<!-- =============================================== -->
-<!-- PETUNJUK PENGGUNAAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Cara Menggunakan Halaman</h2>
-    <p>Isi form tabungan untuk menambah uang.</p>
-    <p>Isi form pengambilan jika ada uang keluar.</p>
-    <p>Data akan muncul di tabel.</p>
-    <p>Saldo akan dihitung otomatis.</p>
-    <p>Pastikan data diisi dengan benar.</p>
-</section>
-
-<!-- =============================================== -->
-<!-- FORM PEMASUKAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Tambah Tabungan</h2>
-
-    <form id="formPemasukan">
-        <div class="form-group">
-            <label>Jumlah Uang</label>
-            <input type="number" id="pemasukanNominal" placeholder="Masukkan jumlah tabungan">
-        </div>
-
-        <div class="form-group">
-            <label>Keterangan</label>
-            <input type="text" id="pemasukanKeterangan" placeholder="Contoh: Tabungan Harian">
-        </div>
-
-        <button type="button" onclick="tambahPemasukan()">
-            Simpan Tabungan
-        </button>
-    </form>
-</section>
 
 
 
-<!-- =============================================== -->
-<!-- TABEL PEMASUKAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Riwayat Tabungan Masuk</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Keterangan</th>
-                <th>Jumlah</th>
-            </tr>
-        </thead>
-        <tbody id="tabelPemasukan">
-            <!-- Data akan muncul di sini -->
-        </tbody>
-    </table>
-</section>
+<!-- LOGIN -->
+<section id="loginSection">
 
 
 
-<!-- =============================================== -->
-<!-- FORM PENGELUARAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Pengambilan Tabungan</h2>
 
-    <form id="formPengeluaran">
-        <div class="form-group">
-            <label>Jumlah Uang</label>
-            <input type="number" id="pengeluaranNominal" placeholder="Masukkan jumlah pengambilan">
-        </div>
+<h1>Login Aplikasi Tabungan</h1>
 
-        <div class="form-group">
-            <label>Keterangan</label>
-            <input type="text" id="pengeluaranKeterangan" placeholder="Contoh: Penarikan Tabungan">
-        </div>
 
-        <button type="button" onclick="tambahPengeluaran()">
-            Simpan Pengambilan
-        </button>
-    </form>
+
+
+<p>Aplikasi ini membantu siswa mencatat tabungan.</p>
+<p>Siswa dan guru dapat menggunakan aplikasi ini.</p>
+<p>Tampilan dibuat sederhana agar mudah digunakan.</p>
+
+
+
+
+<h2>Panduan</h2>
+<p>Masukkan nama pada kolom login.</p>
+<p>Masukkan password pada kolom yang tersedia.</p>
+<p>Tekan tombol masuk untuk melanjutkan.</p>
+<p>Setelah masuk pilih menu yang tersedia.</p>
+
+
+
+
+<h2>Cara Menabung</h2>
+<p>Pilih menu pemasukan.</p>
+<p>Masukkan jumlah uang.</p>
+<p>Tambahkan keterangan.</p>
+<p>Klik tombol tambah.</p>
+
+
+
+
+<h2>Cara Mengambil Tabungan</h2>
+<p>Pilih menu pengeluaran.</p>
+<p>Masukkan jumlah uang.</p>
+<p>Tambahkan keterangan.</p>
+<p>Klik tombol kurang.</p>
+
+
+
+
+
+
+<h2>Aturan</h2>
+<p>Siswa dapat menabung melalui guru wali kelas secara online.</p>
+<p>Semua transaksi harus dicatat.</p>
+<p>Data harus benar dan jujur.</p>
+
+
+
+
+
+<p>Siswa dapat mengajukan penarikan tabungan kepada guru.</p>
+<p>Penarikan hanya dapat dilakukan saat siswa sudah wisuda.</p>
+<p>Guru akan melakukan verifikasi data.</p>
+
+
+
+
+
+<!-- TAMBAHAN PANJANG -->
+<p>Sistem ini dirancang untuk membantu pembelajaran keuangan.</p>
+<p>Penggunaan aplikasi memudahkan pencatatan transaksi.</p>
+<p>Siswa dapat memantau perkembangan tabungan.</p>
+<p>Guru dapat membantu mengawasi data.</p>
+<p>Semua data tersimpan dengan rapi.</p>
+<p>Sistem bekerja secara sederhana.</p>
+<p>Aplikasi dapat digunakan setiap hari.</p>
+<p>Penggunaan rutin akan memberikan manfaat besar.</p>
+<p>Kedisiplinan sangat dibutuhkan dalam menabung.</p>
+<p>Kebiasaan baik akan terbentuk dari penggunaan rutin.</p>
+
+
+
+
+
+
+<!-- INPUT LOGIN -->
+<input type="text" id="username" placeholder="Masukkan Nama">
+<input type="password" id="password" placeholder="Masukkan Password">
+<button onclick="login()">Masuk</button>
+
+
+
+
+
+
+
 </section>
 
 
 
-<!-- =============================================== -->
-<!-- TABEL PENGELUARAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Riwayat Pengambilan</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Keterangan</th>
-                <th>Jumlah</th>
-            </tr>
-        </thead>
-        <tbody id="tabelPengeluaran">
-            <!-- Data akan muncul di sini -->
-        </tbody>
-    </table>
+
+
+<!-- DASHBOARD -->
+<section id="dashboardSection" style="display:none;">
+<h1>Dashboard</h1>
+<p style="text-align:center;">Selamat datang di aplikasi tabungan siswa</p>
+
+
+
+
+
+
+
+<div class="menu">
+<button onclick="showPage('pemasukan')">Pemasukan</button>
+<button onclick="showPage('pengeluaran')">Pengeluaran</button>
+<button onclick="showPage('tabungan')">Tabungan</button>
+<button onclick="showPage('rekap')">Rekap</button>
+<button onclick="toggleDarkMode()"> Dark Mode</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+
+
+
+
+
+
+<section id="pemasukan" class="page">
+<h2>Pemasukan</h2>
+
+<form id="formPemasukan">
+
+<label>Nominal Uang (Minimal Rp 5.000)</label>
+<input type="number" id="pemasukanNominal" placeholder="Contoh: 5000" min="5000" step="1000" required>
+
+<label>Keterangan</label>
+<input type="text" id="keteranganPemasukan" placeholder="Contoh: Tabungan harian" required>
+
+<button type="submit">Tambah</button>
+
+</form>
+
+<table id="tabelPemasukan">
+<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+</table>
 </section>
 
 
-<!-- =============================================== -->
-<!-- RINGKASAN TABUNGAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Ringkasan Tabungan</h2>
-    <p>Total Tabungan Masuk: <strong id="totalPemasukan">0</strong></p>
-    <p>Total Pengambilan: <strong id="totalPengeluaran">0</strong></p>
-    <p>Sisa Tabungan: <strong id="saldoAkhir">0</strong></p>
-</section>
-
-<!-- =============================================== -->
-<!-- CATATAN UNTUK SISWA -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Catatan untuk Siswa</h2>
-    <p>Menabung secara rutin sangat baik.</p>
-    <p>Catat setiap uang yang ditabung.</p>
-    <p>Periksa saldo secara berkala.</p>
-    <p>Gunakan tabungan dengan bijak.</p>
-    <p>Tanya guru jika ada kesalahan.</p>
-</section>
 
 
-<!-- =============================================== -->
-<!-- CATATAN UNTUK GURU -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Catatan untuk Guru</h2>
-    <p>Guru dapat memantau tabungan siswa.</p>
-    <p>Data membantu pengelolaan keuangan.</p>
-    <p>Riwayat dapat digunakan sebagai laporan.</p>
-    <p>Data masih berupa simulasi.</p>
-    <p>Backend akan ditambahkan.</p>
+
+
+<section id="pengeluaran" class="page">
+<h2>Pengeluaran</h2>
+
+<form id="formPengeluaran">
+
+<label>Nominal Uang (Minimal Rp 5.000)</label>
+<input type="number" id="pengeluaranNominal" placeholder="Contoh: 5000" min="5000" step="1000" required>
+
+<label>Keterangan</label>
+<input type="text" id="keteranganPengeluaran" placeholder="Contoh: Ambil tabungan" required>
+
+<button type="submit">Tambah</button>
+
+</form>
+
+<table id="tabelPengeluaran">
+<tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+</table>
 </section>
 
 
-<!-- =============================================== -->
-<!-- INFORMASI TAMBAHAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Informasi Tambahan</h2>
-    <p>Halaman ini bagian dari sistem sekolah.</p>
-    <p>Digunakan untuk latihan pengembangan web.</p>
-    <p>Fitur akan terus dikembangkan.</p>
-    <p>Tampilan dibuat sederhana.</p>
-    <p>Mudah digunakan semua pengguna.</p>
+
+
+
+<section id="tabungan" class="page">
+<h2>Tabungan</h2>
+<p>Total Saldo: <span id="saldo">0</span></p>
 </section>
 
 
-<!-- =============================================== -->
-<!-- INFORMASI PENGAMBILAN TABUNGAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Pengambilan Tabungan</h2>
-    <p>Tabungan siswa tidak dapat diambil sewaktu-waktu.</p>
-    <p>Pengambilan tabungan hanya dapat dilakukan sesuai aturan sekolah.</p>
-    <p>Aturan ini dibuat untuk menjaga tabungan siswa.</p>
-    <p>Siswa diharapkan menabung sampai masa belajar selesai.</p>
-    <p>Guru akan membantu proses pengambilan tabungan.</p>
-</section>
 
-<!-- =============================================== -->
-<!-- SYARAT PENGAMBILAN TABUNGAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Syarat Pengambilan Tabungan</h2>
-    <p>Tabungan dapat diambil jika siswa sudah wisuda.</p>
-    <p>Status wisuda ditentukan oleh pihak sekolah.</p>
-    <p>Sebelum wisuda, tabungan tidak bisa diambil.</p>
-    <p>Aturan ini berlaku untuk semua siswa.</p>
-    <p>Hal ini untuk menjaga kedisiplinan menabung.</p>
-</section>
 
-<!-- =============================================== -->
-<!-- PERAN GURU DALAM PENGAMBILAN -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Peran Guru</h2>
-    <p>Guru bertugas memverifikasi pengambilan tabungan.</p>
-    <p>Guru memastikan siswa sudah memenuhi syarat.</p>
-    <p>Guru mencatat pengambilan tabungan siswa.</p>
-    <p>Guru membantu siswa jika ada kendala.</p>
-    <p>Semua proses dilakukan dengan tertib.</p>
+
+<section id="rekap" class="page">
+<h2>Rekap</h2>
+<p>Total Pemasukan: <span id="totalPemasukan">0</span></p>
+<p>Total Pengeluaran: <span id="totalPengeluaran">0</span></p>
+<p>Sisa Saldo: <span id="saldo">0</span></p>
 </section>
 
 
-<!-- =============================================== -->
-<!-- INFORMASI UNTUK SISWA -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Informasi untuk Siswa</h2>
-    <p>Siswa diharapkan menabung secara rutin.</p>
-    <p>Periksa tabungan secara berkala.</p>
-    <p>Gunakan tabungan untuk keperluan penting.</p>
-    <p>Tabungan akan diberikan saat wisuda.</p>
-    <p>Simpan bukti jika diperlukan.</p>
+
+
+
+
+
+<section>
+<h2>Informasi Tambahan</h2>
+
+
+
+
+
+
+<p>Menabung melatih disiplin diri.</p>
+<p>Menabung membantu mengatur keuangan.</p>
+<p>Menabung melatih tanggung jawab.</p>
+<p>Menabung membantu masa depan.</p>
+<p>Menabung menghindari kebiasaan boros.</p>
+<p>Menabung meningkatkan kebiasaan baik.</p>
+<p>Menabung membuat hidup lebih teratur.</p>
+<p>Menabung membantu perencanaan.</p>
+<p>Menabung melatih kesabaran.</p>
+<p>Menabung memberikan manfaat jangka panjang.</p>
+
+
+
+
+
+<p>Biasakan mencatat setiap transaksi.</p>
+<p>Gunakan aplikasi secara rutin.</p>
+<p>Evaluasi keuangan secara berkala.</p>
+<p>Gunakan uang dengan bijak.</p>
+<p>Prioritaskan kebutuhan.</p>
+<p>Hindari pengeluaran yang tidak penting.</p>
+<p>Belajar dari setiap transaksi.</p>
+<p>Kelola uang dengan baik.</p>
+<p>Bangun kebiasaan hemat.</p>
+<p>Mulai dari nominal kecil.</p>
+
+
+
+
 </section>
 
 
-<!-- =============================================== -->
-<!-- CATATAN PENTING -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Catatan Penting</h2>
-    <p>Data tabungan yang ditampilkan masih bersifat simulasi.</p>
-    <p>Data asli akan dikelola oleh sistem sekolah.</p>
-    <p>Keputusan wisuda sepenuhnya oleh sekolah.</p>
-    <p>Sistem ini membantu pencatatan tabungan.</p>
-    <p>Informasi ditampilkan agar mudah dipahami.</p>
+
+
+
+<!-- PENUTUP + MOTIVASI + MANFAAT -->
+<section>
+
+
+
+<h2>Penutup</h2>
+<p>Aplikasi ini membantu siswa belajar menabung.</p>
+<p>Gunakan aplikasi dengan baik dan benar.</p>
+
+
+
+<h3>Motivasi & Manfaat</h3>
+
+
+
+<p>Menabung melatih disiplin.</p>
+<p>Menabung membantu masa depan.</p>
+<p>Menabung membuat hidup lebih teratur.</p>
+<p>Mulai dari sedikit akan menjadi banyak.</p>
+<p>Kebiasaan kecil membawa hasil besar.</p>
+<p>Terus semangat menabung.</p>
+
+
+
 </section>
 
 
-<!-- =============================================== -->
-<!-- PENUTUP -->
-<!-- =============================================== -->
-<section class="card">
-    <h2>Penutup</h2>
-    <p>Terima kasih telah menggunakan sistem ini.</p>
-    <p>Semoga membantu pencatatan tabungan.</p>
-    <p>Data ditampilkan dengan jelas.</p>
-    <p>Sistem siap dikembangkan lebih lanjut.</p>
-    <p>Halaman ini memenuhi kebutuhan tugas.</p>
+
 </section>
 
-</main>
-
-<!-- =============================================== -->
-<!-- FOOTER -->
-<!-- =============================================== -->
-<footer class="footer">
-    <p>SEBEL © 2026</p>
-</footer>
+</div>
+</div>
 
 
-<!-- =============================================== -->
-<!-- FILE JAVASCRIPT -->
-<!-- =============================================== -->
+
+
+
 <script src="script.js"></script>
+
+
+
+
 
 </body>
 </html>
